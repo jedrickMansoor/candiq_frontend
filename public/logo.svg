@@ -1,0 +1,5 @@
+<svg width="120" height="40" viewBox="0 0 120 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="40" height="40" rx="8" fill="#FF5722"/>
+  <path d="M12 28L20 12L28 28H12Z" fill="white"/>
+  <text x="48" y="27" font-family="Arial, sans-serif" font-weight="bold" font-size="18" fill="#303841">Candiq</text>
+</svg>

@@ -1,0 +1,551 @@
+@import "react-day-picker/style.css";
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   LIGHT THEME
+========================================================= */
+
+:root {
+  /* ===== BRAND COLORS ===== */
+  --primary: #ff5722;
+  --primary-dim: #e64a19;
+  --primary-extra-dim: #bf360c;
+
+  --secondary: #303841;
+  --secondary-dim: #262c33;
+  --secondary-extra-dim: #1c2026;
+
+  --ternary: #76abae;
+  --ternary-dim: #5e8a8d;
+  --ternary-extra-dim: #476970;
+
+  /* ===== GENERAL TEXT ===== */
+
+  --paragraph: #6b7280;
+
+  /* ===== SURFACE COLORS ===== */
+
+  /* Main application background */
+  --surface: #ffffff;
+
+  /* Subtle gray background (Tailwind gray-100) */
+  --surface-muted: #f3f4f6;
+
+  /* Slightly darker background for hover states */
+  --surface-hover: #e5e7eb;
+
+  /* Card and elevated component backgrounds */
+  --surface-card: #ffffff;
+
+  /* Extra subtle background for nested sections */
+  --surface-subtle: #f9fafb;
+
+  /* Selected or active element backgrounds */
+  --surface-active: #d1d5db;
+
+  /* ===== TEXT COLORS ===== */
+
+  /* Main headings and primary text */
+  --text-primary: #111827;
+
+  /* Normal paragraph and description text */
+  --text-secondary: #4b5563;
+
+  /* Muted text, placeholders and supporting information */
+  --text-muted: #6b7280;
+
+  /* Disabled text and less important information */
+  --text-disabled: #9ca3af;
+
+  /* ===== BORDER COLORS ===== */
+
+  /* Default borders for cards, inputs and tables */
+  --border-default: #e5e7eb;
+
+  /* Very subtle separators */
+  --border-subtle: #f3f4f6;
+
+  /* Stronger borders for focused or emphasized elements */
+  --border-strong: #d1d5db;
+
+  /* ===== SHADOW COLORS ===== */
+
+  --shadow-primary: 0 4px 14px 0 rgba(255, 87, 34, 0.39);
+  --shadow-secondary: 0 4px 14px 0 rgba(48, 56, 65, 0.39);
+  --shadow-ternary: 0 4px 14px 0 rgba(118, 171, 174, 0.39);
+  --shadow-gray: 0 4px 14px 0 rgba(107, 114, 128, 0.2);
+
+  /* =========================================================
+     PILL COLORS
+     dark = icon / line / text
+     light = icon circle / pill background
+     lighter = card background
+  ========================================================= */
+
+  /* Green - Success */
+--pill-green-dark: #0f6c35;
+--pill-green-normal: #1eb85e;
+--pill-green-light: #c9f8dc;
+--pill-green-lighter: #e4fbee;
+
+/* Purple - AI / Premium */
+--pill-purple-dark: #440bb7;
+--pill-purple-normal: #7c42f0;
+--pill-purple-light: #d7c5fc;
+--pill-purple-lighter: #ebe2fd;
+
+/* Blue - Primary / Information */
+--pill-blue-dark: #074d9d;
+--pill-blue-normal: #2283f1;
+--pill-blue-light: #c4dffd;
+--pill-blue-lighter: #e1effe;
+
+/* Orange - Pending */
+--pill-orange-dark: #994305;
+--pill-orange-normal: #f3751b;
+--pill-orange-light: #fddcc3;
+--pill-orange-lighter: #feede1;
+
+/* Red - Danger / Rejected */
+--pill-red-dark: #9b0d0d;
+--pill-red-normal: #e83030;
+--pill-red-light: #fac6c6;
+--pill-red-lighter: #fde3e3;
+
+/* Yellow - Warning */
+--pill-yellow-dark: #986c06;
+--pill-yellow-normal: #f1b11e;
+--pill-yellow-light: #fdecc4;
+--pill-yellow-lighter: #fef5e1;
+
+/* Teal - Activity */
+--pill-teal-dark: #0a7165;
+--pill-teal-normal: #14b8a5;
+--pill-teal-light: #c6faf4;
+--pill-teal-lighter: #e3fdfa;
+
+/* Pink - Candidates / People */
+--pill-pink-dark: #990f59;
+--pill-pink-normal: #e63392;
+--pill-pink-light: #fac7e2;
+--pill-pink-lighter: #fce3f1;
+
+/* Indigo - Analytics */
+--pill-indigo-dark: #1421ad;
+--pill-indigo-normal: #4c59e6;
+--pill-indigo-light: #c8ccf9;
+--pill-indigo-lighter: #e3e5fc;
+
+/* Cyan - Technical / Communication (matches the sky blue in the screenshot) */
+--pill-cyan-dark: #04608b;
+--pill-cyan-normal: #0daaf2;
+--pill-cyan-light: #c3ebfd;
+--pill-cyan-lighter: #e1f5fe;
+
+/* Gray - Neutral */
+--pill-gray-dark: #3d4859;
+--pill-gray-normal: #7a8699;
+--pill-gray-light: #e0e4ea;
+--pill-gray-lighter: #eef0f4;
+  
+  /* =========================================================
+     SHADCN UI VARIABLES
+  ========================================================= */
+
+  /* Application */
+  --background: #F7F7F7;
+  /* --background: #ffffff; */
+  --foreground: #111827;
+
+  /* Cards */
+  --card: #ffffff;
+  --card-foreground: #111827;
+
+  /* Popovers and dropdowns */
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+
+  /* Primary buttons and components */
+  --primary-foreground: #ffffff;
+
+  /* Secondary Shadcn components */
+  --shadcn-secondary: #f3f4f6;
+  --shadcn-secondary-foreground: #1f2937;
+
+  /* Muted components */
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+
+  /* Accent and hover components */
+  --accent: #f3f4f6;
+  --accent-foreground: #1f2937;
+
+  /* Destructive components */
+  --destructive: #dc2626;
+
+  /* Form elements */
+  --input: #e5e7eb;
+  --ring: #ff5722;
+
+  /* Charts */
+  --chart-1: #ff5722;
+  --chart-2: #76abae;
+  --chart-3: #3b44b0;
+  --chart-4: #16a34a;
+  --chart-5: #d97706;
+
+  /* Border */
+  --border: #e5e7eb;
+
+  /* Radius */
+  --radius: 0.625rem;
+
+  /* Sidebar */
+  --sidebar: #ffffff;
+  --sidebar-foreground: #111827;
+  --sidebar-primary: #ff5722;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f3f4f6;
+  --sidebar-accent-foreground: #1f2937;
+  --sidebar-border: #e5e7eb;
+  --sidebar-ring: #ff5722;
+}
+
+/* =========================================================
+   TAILWIND V4 THEME CONFIGURATION
+========================================================= */
+
+@theme inline {
+  /* ===== FONTS ===== */
+
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-jakarta);
+  --font-teko: var(--font-teko);
+
+  /* ===== BRAND COLORS ===== */
+
+  --color-primary: var(--primary);
+  --color-primary-dim: var(--primary-dim);
+  --color-primary-extra-dim: var(--primary-extra-dim);
+
+  --color-brand-secondary: var(--secondary);
+  --color-brand-secondary-dim: var(--secondary-dim);
+  --color-brand-secondary-extra-dim: var(--secondary-extra-dim);
+
+  --color-ternary: var(--ternary);
+  --color-ternary-dim: var(--ternary-dim);
+  --color-ternary-extra-dim: var(--ternary-extra-dim);
+
+  --color-paragraph: var(--paragraph);
+
+  /* ===== SURFACE COLORS ===== */
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-card: var(--surface-card);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-active: var(--surface-active);
+
+  /* ===== TEXT COLORS ===== */
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+
+  /* ===== BORDER COLORS ===== */
+
+  --color-border-default: var(--border-default);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  /* ===== SHADOWS ===== */
+
+  --shadow-primary: 0 4px 14px 0 rgba(255, 87, 34, 0.39);
+  --shadow-secondary: 0 4px 14px 0 rgba(48, 56, 65, 0.39);
+  --shadow-ternary: 0 4px 14px 0 rgba(118, 171, 174, 0.39);
+  --shadow-gray: 0 4px 14px 0 rgba(107, 114, 128, 0.2);
+
+  /* ===== PILL COLORS ===== */
+
+  /* Green */
+  --color-pill-green-dark: var(--pill-green-dark);
+  --color-pill-green-light: var(--pill-green-light);
+  --color-pill-green-lighter: var(--pill-green-lighter);
+
+  /* Purple */
+  --color-pill-purple-dark: var(--pill-purple-dark);
+  --color-pill-purple-light: var(--pill-purple-light);
+  --color-pill-purple-lighter: var(--pill-purple-lighter);
+
+  /* Blue */
+  --color-pill-blue-dark: var(--pill-blue-dark);
+  --color-pill-blue-light: var(--pill-blue-light);
+  --color-pill-blue-lighter: var(--pill-blue-lighter);
+
+  /* Orange */
+  --color-pill-orange-dark: var(--pill-orange-dark);
+  --color-pill-orange-light: var(--pill-orange-light);
+  --color-pill-orange-lighter: var(--pill-orange-lighter);
+
+  /* Red */
+  --color-pill-red-dark: var(--pill-red-dark);
+  --color-pill-red-light: var(--pill-red-light);
+  --color-pill-red-lighter: var(--pill-red-lighter);
+
+  /* Yellow */
+  --color-pill-yellow-dark: var(--pill-yellow-dark);
+  --color-pill-yellow-light: var(--pill-yellow-light);
+  --color-pill-yellow-lighter: var(--pill-yellow-lighter);
+
+  /* Teal */
+  --color-pill-teal-dark: var(--pill-teal-dark);
+  --color-pill-teal-light: var(--pill-teal-light);
+  --color-pill-teal-lighter: var(--pill-teal-lighter);
+
+  /* Pink */
+  --color-pill-pink-dark: var(--pill-pink-dark);
+  --color-pill-pink-light: var(--pill-pink-light);
+  --color-pill-pink-lighter: var(--pill-pink-lighter);
+
+  /* Indigo */
+  --color-pill-indigo-dark: var(--pill-indigo-dark);
+  --color-pill-indigo-light: var(--pill-indigo-light);
+  --color-pill-indigo-lighter: var(--pill-indigo-lighter);
+
+  /* Cyan */
+  --color-pill-cyan-dark: var(--pill-cyan-dark);
+  --color-pill-cyan-light: var(--pill-cyan-light);
+  --color-pill-cyan-lighter: var(--pill-cyan-lighter);
+
+  /* Gray */
+  --color-pill-gray-dark: var(--pill-gray-dark);
+  --color-pill-gray-light: var(--pill-gray-light);
+  --color-pill-gray-lighter: var(--pill-gray-lighter);
+
+  /* ===== SHADCN UI COLORS ===== */
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--shadcn-secondary);
+  --color-secondary-foreground: var(--shadcn-secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* ===== CHART COLORS ===== */
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* ===== SIDEBAR COLORS ===== */
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* ===== BORDER RADIUS ===== */
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+.dark {
+  /* ===== SURFACE COLORS ===== */
+
+  --surface: #111827;
+  --surface-muted: #1f2937;
+  --surface-hover: #374151;
+  --surface-card: #1f2937;
+  --surface-subtle: #172033;
+  --surface-active: #4b5563;
+
+  /* ===== TEXT COLORS ===== */
+
+  --text-primary: #f9fafb;
+  --text-secondary: #d1d5db;
+  --text-muted: #9ca3af;
+  --text-disabled: #6b7280;
+
+  /* ===== BORDER COLORS ===== */
+
+  --border-default: #374151;
+  --border-subtle: #1f2937;
+  --border-strong: #4b5563;
+
+  /* ===== SHADCN UI VARIABLES ===== */
+
+  --background: #111827;
+  --foreground: #f9fafb;
+
+  --card: #1f2937;
+  --card-foreground: #f9fafb;
+
+  --popover: #1f2937;
+  --popover-foreground: #f9fafb;
+
+  --primary: #ff7043;
+  --primary-foreground: #ffffff;
+
+  --shadcn-secondary: #374151;
+  --shadcn-secondary-foreground: #f9fafb;
+
+  --muted: #374151;
+  --muted-foreground: #9ca3af;
+
+  --accent: #374151;
+  --accent-foreground: #f9fafb;
+
+  --destructive: #ef4444;
+
+  --border: #374151;
+  --input: #374151;
+  --ring: #ff7043;
+
+  /* ===== CHART COLORS ===== */
+
+  --chart-1: #ff7043;
+  --chart-2: #76abae;
+  --chart-3: #818cf8;
+  --chart-4: #4ade80;
+  --chart-5: #fbbf24;
+
+  /* ===== SIDEBAR COLORS ===== */
+
+  --sidebar: #1f2937;
+  --sidebar-foreground: #f9fafb;
+
+  --sidebar-primary: #ff7043;
+  --sidebar-primary-foreground: #ffffff;
+
+  --sidebar-accent: #374151;
+  --sidebar-accent-foreground: #f9fafb;
+
+  --sidebar-border: #374151;
+  --sidebar-ring: #ff7043;
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes applicant-details-expand {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
+
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.applicant-details-expand {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: applicant-details-expand 280ms ease-out both;
+}
+
+.applicant-details-expand > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .applicant-details-expand {
+    animation-duration: 1ms;
+  }
+}
+
+.auth-bg {
+  background-image: url("/images/illustrations/bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* Prevent browser autofill from restyling FloatingInput */
+.floating-input:-webkit-autofill,
+.floating-input:-webkit-autofill:hover,
+.floating-input:-webkit-autofill:focus,
+.floating-input:-moz-autofill,
+.floating-input:-moz-autofill:hover,
+.floating-input:-moz-autofill:focus {
+  -webkit-text-fill-color: #111827;
+  caret-color: #111827;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  transition: background-color 9999s ease-out;
+}
+
+/* Float the label when the browser autofills the input */
+.floating-input:-webkit-autofill ~ .floating-input-label,
+.floating-input:-webkit-autofill:focus ~ .floating-input-label,
+.floating-input:-moz-autofill ~ .floating-input-label,
+.floating-input:-moz-autofill:focus ~ .floating-input-label {
+  top: -0.5rem;
+  transform: translateY(0);
+  font-size: 0.75rem;
+  opacity: 1;
+  color: var(--fi-accent, var(--primary));
+}
