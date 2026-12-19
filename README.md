@@ -1,36 +1,188 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Candiq Frontend
 
-## Getting Started
+Candiq is a role-based recruitment and interview management frontend built with Next.js. It supports admin and HR workflows for jobs, candidates, interviews, employees, notifications, and account settings.
 
-First, run the development server:
+## Tech stack
+
+- Next.js 16 App Router
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- TanStack React Query
+- Zustand
+- Axios
+- Socket.IO
+- Base UI
+- React Day Picker
+- Recharts
+- Zod
+
+## Main features
+
+- Role-based admin and HR dashboards
+- Job creation, editing, publishing, status management, and filtering
+- Candidate management and applicant status updates
+- Interview scheduling and status management
+- HR employee management
+- Google Form publishing for jobs
+- Notifications with real-time Socket.IO updates
+- Profile, CV, password, and account settings
+- Shared breadcrumbs, date picker, floating inputs, dialogs, and no-data illustrations
+- Responsive admin and HR layouts
+
+## Getting started
+
+### Requirements
+
+- Node.js 20 or newer
+- npm
+- A running Candiq backend API
+
+### Installation
+
+```bash
+npm install
+```
+
+### Environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:3000/api/
+NEXT_PUBLIC_SOCKET_API_URL=http://localhost:3000
+BACKEND_URL=http://localhost:3000/api/
+```
+
+- `NEXT_PUBLIC_API_URL` is the REST API base URL.
+- `NEXT_PUBLIC_SOCKET_API_URL` is the Socket.IO server URL.
+- `BACKEND_URL` is used by server-side/backend integrations.
+
+For production, replace the localhost URLs with your deployed backend URLs.
+
+### Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development server runs on:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:5173
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Production
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+The production server also uses port `5173`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Script | Description |
+| --- | --- |
+| `npm run dev` | Start the Next.js development server on port 5173 |
+| `npm run build` | Create a production build |
+| `npm run start` | Start the production server on port 5173 |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## Application routes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Authentication
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/login`
+- `/register`
+- `/password`
+- `/password/otp`
+- `/password/new`
+- `/auth/callback`
+
+### Admin
+
+- `/admin/dashboard`
+- `/admin/jobs`
+- `/admin/jobs/addJob`
+- `/admin/jobs/[id]/edit`
+- `/admin/candidates`
+- `/admin/interviews`
+- `/admin/interviews/schedule/[applicantId]/[jobId]`
+- `/admin/hrEmployees`
+- `/admin/hrEmployees/addEmployee`
+- `/admin/hrEmployees/[id]/edit`
+
+### HR
+
+- `/hr/dashboard`
+- `/hr/jobs`
+- `/hr/jobs/addJob`
+- `/hr/candidates`
+- `/hr/interviews`
+- `/hr/interviews/schedule/[applicantId]/[jobId]`
+
+### Shared pages
+
+- `/jobs/[id]`
+- `/jobs/[id]/edit`
+- `/jobs/addJob`
+- `/interviews/[id]`
+- `/notifications`
+- `/activities`
+- `/profile`
+- `/settings`
+- `/settings/basic-details`
+- `/settings/change-password`
+- `/settings/profile-picture`
+
+The global job routes select the appropriate admin or HR shell based on the authenticated user's role.
+
+## Project structure
+
+```text
+src/
+├── app/                 # App Router pages and layouts
+├── components/          # Shared, admin, HR, and feature components
+├── contexts/            # React contexts
+├── features/            # Feature-specific modules
+├── hooks/               # React Query, mutation, and socket hooks
+├── lib/                 # Axios and shared utilities
+├── services/            # API service modules
+├── stores/              # Zustand stores
+├── types/               # Shared TypeScript types
+├── utils/               # Utility functions
+└── validations/         # Validation schemas
+```
+
+## Authentication and authorization
+
+Authentication state is stored in Zustand and persisted through browser storage. `AuthInitializer` hydrates the session and validates protected routes.
+
+The app recognizes these roles:
+
+- `admin`
+- `hr`
+- `user`
+
+Admin and HR users can access their respective dashboards and management pages. Regular users are redirected to the applicant dashboard.
+
+## API and realtime services
+
+REST requests are handled through `src/lib/axios.ts`.
+
+The API base URL is configured by `NEXT_PUBLIC_API_URL`. Socket.IO connections use `NEXT_PUBLIC_SOCKET_API_URL`.
+
+React Query is used for server-state caching, loading, mutation, and invalidation behavior.
+
+## Development notes
+
+- Use the shared components in `src/components/common` and `src/components/ui` for consistent UI.
+- Keep role-specific navigation and redirects aligned across admin and HR pages.
+- Run `npm run lint` before opening a pull request.
+- Run `npm run build` to verify the production build.
+
+## License
+
+Private project.
