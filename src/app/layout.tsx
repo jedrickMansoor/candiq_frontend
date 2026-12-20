@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist_Mono, Plus_Jakarta_Sans, Teko } from "next/font/google";
 import "./globals.css";
 import Providers from "./providers";
@@ -40,10 +41,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Providers>
-          <SocketProvider>
-            <NotificationListener />
-            {children}
-          </SocketProvider>
+          <Suspense fallback={null}>
+            <SocketProvider>
+              <NotificationListener />
+              {children}
+            </SocketProvider>
+          </Suspense>
         </Providers>
       </body>
     </html>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactElement } from "react";
 import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ReusableDialog } from "@/components/shared/reusable-dialog";
@@ -9,7 +9,7 @@ import { useImportApplicant } from "@/hooks/mutations/applicants.mutations";
 interface ImportCvDialogProps {
   jobId: string;
   jobTitle: string;
-  trigger?: React.ReactNode;
+  trigger?: ReactElement;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
 }

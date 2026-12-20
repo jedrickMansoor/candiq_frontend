@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import {
   Drawer,
   DrawerClose,
@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 
 interface ReusableDrawerProps {
-  trigger: ReactNode;
+  trigger: ReactElement;
   title: string;
   description?: string;
   children: ReactNode;
