@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Home } from 'lucide-react';
 
 export interface BreadcrumbItem {
   label: string;
@@ -25,15 +25,23 @@ export default function PageBreadcrumb({
               {item.href && !isCurrent ? (
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-primary"
+                  className="flex items-center gap-1.5 transition-colors hover:text-primary"
                 >
+                  {item.label === 'Dashboard' && (
+                    <Home aria-hidden="true" className="size-4" />
+                  )}
                   {item.label}
                 </Link>
               ) : (
                 <span
                   aria-current={isCurrent ? 'page' : undefined}
-                  className={isCurrent ? 'font-medium text-text-primary' : undefined}
+                  className={`flex items-center gap-1.5 ${
+                    isCurrent ? 'font-medium text-text-primary' : ''
+                  }`}
                 >
+                  {item.label === 'Dashboard' && (
+                    <Home aria-hidden="true" className="size-4" />
+                  )}
                   {item.label}
                 </span>
               )}

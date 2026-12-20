@@ -29,6 +29,7 @@ export interface UserEmployment {
   joiningDate: string;
   salary?: number | null;
   employmentStatus: EmploymentStatus;
+  createdAt?: string;
 }
 
 export interface User {

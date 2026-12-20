@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Circle } from "lucide-react";
 
 export type PillTheme =
@@ -19,11 +20,12 @@ export interface PillProps {
   text: string;
   type: PillType;
   theme: PillTheme;
+  icon?: ReactNode;
 }
 
 const pillContentColor = "var(--text-primary)";
 
-export default function Pill({ text, type, theme }: PillProps) {
+export default function Pill({ text, type, theme, icon }: PillProps) {
   return (
     <span
       className="inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium leading-none whitespace-nowrap"
@@ -42,12 +44,14 @@ export default function Pill({ text, type, theme }: PillProps) {
       )}
 
       {type === "icon" && (
-        <Circle
-          aria-hidden="true"
-          size={12}
-          strokeWidth={2.5}
-          className="shrink-0"
-        />
+        icon ?? (
+          <Circle
+            aria-hidden="true"
+            size={12}
+            strokeWidth={2.5}
+            className="shrink-0"
+          />
+        )
       )}
 
       <span className="uppercase">{text}</span>
