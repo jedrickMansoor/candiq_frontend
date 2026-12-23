@@ -50,8 +50,25 @@ export default function AllChatsPage() {
 
   if (isDesktop !== false) {
     return (
-      <main className="flex h-dvh items-center justify-center bg-surface-muted">
-        <p className="text-sm text-text-muted">Loading messages...</p>
+      <main className="flex h-dvh flex-col overflow-hidden bg-surface-muted p-5 sm:p-8">
+        <div className="mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden">
+          <PageBreadcrumb
+            items={[
+              { label: "Dashboard", href: dashboardHref },
+              { label: "Chat" },
+            ]}
+          />
+
+          <section className="mt-6 min-h-0 flex-1 overflow-hidden rounded-xl border border-border-default bg-surface-card">
+            <ChatSidebar
+              conversations={[]}
+              activeConversationId={null}
+              isPending
+              isError={false}
+              onSelectConversation={() => undefined}
+            />
+          </section>
+        </div>
       </main>
     );
   }

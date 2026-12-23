@@ -7,6 +7,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { SkeletonAvatar } from "@/components/common/skeleton-avatar";
 import type { Conversation } from "@/types/chat.types";
 
 interface ChatSidebarProps {
@@ -66,9 +67,17 @@ export function ChatSidebar({
         </div>
       </div>
       <div className="p-2">
-        {isPending && (
-          <p className="p-3 text-sm text-text-muted">Loading chats...</p>
-        )}
+        {isPending &&
+          Array.from({ length: 6 }).map((_, index) => (
+            <div key={index} className="p-3" aria-hidden="true">
+              <SkeletonAvatar
+                avatarClassName="size-10"
+                nameClassName="h-4 w-32"
+                subClassName="h-3 w-44"
+                gapClassName="gap-3"
+              />
+            </div>
+          ))}
         {isError && (
           <p className="p-3 text-sm text-destructive">
             Could not load chats.
