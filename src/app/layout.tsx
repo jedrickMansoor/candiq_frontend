@@ -5,6 +5,7 @@ import "./globals.css";
 import Providers from "./providers";
 import { SocketProvider } from "@/contexts/SocketContext";
 import NotificationListener from "@/hooks/socketEvents/notification-listener";
+import ChatListener from "@/hooks/socketEvents/chat-listener";
 
 const jakartaSans = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Suspense fallback={null}>
             <SocketProvider>
               <NotificationListener />
+              <ChatListener />
               {children}
             </SocketProvider>
           </Suspense>

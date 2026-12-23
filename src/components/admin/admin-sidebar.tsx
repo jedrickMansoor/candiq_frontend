@@ -13,6 +13,7 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronRight,
+  MessageCircle,
 } from 'lucide-react';
 import { Avatar } from '@/components/shared/avatar';
 import { useAuthStore } from '@/stores/ui/authStore';
@@ -23,6 +24,7 @@ const adminNavItems = [
   { href: '/admin/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/admin/candidates', label: 'Candidates', icon: Users },
   { href: '/admin/interviews', label: 'Interviews', icon: CalendarDays },
+  { href: '/chat', label: 'Chat', icon: MessageCircle },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -48,6 +50,7 @@ export default function AdminSidebar({
   const otherNavItems = adminNavItems.filter((item) =>
     !['/admin/jobs', '/admin/candidates', '/admin/interviews'].includes(item.href),
   );
+  const chatNavItem = otherNavItems.find((item) => item.href === '/chat');
 
   const renderNavItem = (item: (typeof adminNavItems)[number]) => {
     const Icon = item.icon;
@@ -101,6 +104,7 @@ export default function AdminSidebar({
       <nav className="flex-1 p-2 md:p-4">
         <ul className="space-y-2">
           {otherNavItems.slice(0, 2).map(renderNavItem)}
+          {chatNavItem && renderNavItem(chatNavItem)}
           {!collapsed && <li>
             <button
               type="button"
@@ -131,7 +135,10 @@ export default function AdminSidebar({
               </ul>
             </div>
           </li>
-          {otherNavItems.slice(2).map(renderNavItem)}
+          {otherNavItems
+            .filter((item) => item.href !== '/chat')
+            .slice(2)
+            .map(renderNavItem)}
         </ul>
       </nav>
 

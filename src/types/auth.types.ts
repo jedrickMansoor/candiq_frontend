@@ -39,6 +39,7 @@ export interface User {
   role: 'admin' | 'hr' | 'user';
   profile: UserProfile;
   employment?: UserEmployment | null;
+  hasMessage?: boolean;
   createdAt?: string;
   updatedAt?: string;
 }

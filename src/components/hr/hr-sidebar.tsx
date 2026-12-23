@@ -12,6 +12,7 @@ import {
   CalendarDays,
   ChevronDown,
   ChevronRight,
+  MessageCircle,
 } from 'lucide-react';
 import { Avatar } from '@/components/shared/avatar';
 import { useAuthStore } from '@/stores/ui/authStore';
@@ -21,6 +22,7 @@ const hrNavItems = [
   { href: '/hr/jobs', label: 'Jobs', icon: Briefcase },
   { href: '/hr/candidates', label: 'Candidates', icon: Users },
   { href: '/hr/interviews', label: 'Interviews', icon: CalendarDays },
+  { href: '/chat', label: 'Chat', icon: MessageCircle },
   { href: '/settings', label: 'Settings', icon: Settings },
 ];
 
@@ -46,6 +48,7 @@ export default function HrSidebar({
   const otherNavItems = hrNavItems.filter((item) =>
     !['/hr/jobs', '/hr/candidates', '/hr/interviews'].includes(item.href),
   );
+  const chatNavItem = otherNavItems.find((item) => item.href === '/chat');
 
   const renderNavItem = (item: (typeof hrNavItems)[number]) => {
     const Icon = item.icon;
@@ -99,6 +102,7 @@ export default function HrSidebar({
       <nav className="flex-1 p-2 md:p-4">
         <ul className="space-y-2">
           {otherNavItems.slice(0, 1).map(renderNavItem)}
+          {chatNavItem && renderNavItem(chatNavItem)}
           {!collapsed && <li>
             <button
               type="button"
@@ -129,7 +133,10 @@ export default function HrSidebar({
               </ul>
             </div>
           </li>
-          {otherNavItems.slice(1).map(renderNavItem)}
+          {otherNavItems
+            .filter((item) => item.href !== '/chat')
+            .slice(1)
+            .map(renderNavItem)}
         </ul>
       </nav>
 
