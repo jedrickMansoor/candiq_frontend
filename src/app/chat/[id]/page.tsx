@@ -128,7 +128,7 @@ export default function ChatPage({
   };
 
   return (
-    <main className="flex h-dvh flex-col overflow-hidden bg-surface-muted p-5 sm:p-8">
+    <main className="flex h-dvh flex-col overflow-hidden bg-surface-muted p-0 lg:p-8">
       <div className="mx-auto flex min-h-0 w-full flex-1 flex-col overflow-hidden">
         <div className="hidden lg:block">
           <PageBreadcrumb
@@ -139,7 +139,7 @@ export default function ChatPage({
           />
         </div>
 
-        <section className="mt-6 grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] overflow-hidden rounded-xl border border-border-default bg-surface-card lg:grid-cols-[280px_1fr] lg:grid-rows-none">
+        <section className="mt-0 grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] overflow-hidden rounded-none border-0 border-border-default bg-surface-card lg:mt-6 lg:grid-cols-[280px_1fr] lg:grid-rows-none lg:rounded-xl lg:border">
           <ChatSidebar
             conversations={conversations}
             activeConversationId={activeConversationId}
